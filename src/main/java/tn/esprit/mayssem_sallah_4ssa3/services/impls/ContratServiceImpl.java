@@ -6,6 +6,7 @@ import tn.esprit.mayssem_sallah_4ssa3.entité.Contrat;
 import tn.esprit.mayssem_sallah_4ssa3.repositories.ContratRepository;
 import tn.esprit.mayssem_sallah_4ssa3.services.interfaces.IContratService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -28,4 +29,14 @@ public class ContratServiceImpl implements IContratService {
 
     @Override
     public List<Contrat> getAllContrats() { return contratRepository.findAll(); }
+
+    @Override
+    public List<Contrat> getContratsValides(Boolean valide) {
+        return contratRepository.findByValide(valide);
+    }
+
+    @Override
+    public List<Contrat> getContratsByDateSignature(LocalDate dateDebut, LocalDate dateFin) {
+        return contratRepository.findByDateSignatureBetween(dateDebut, dateFin);
+    }
 }

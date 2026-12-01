@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.mayssem_sallah_4ssa3.entité.Maintenance;
 import tn.esprit.mayssem_sallah_4ssa3.services.interfaces.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -28,4 +29,9 @@ public class MaintenanceController {
 
     @GetMapping("/getAll")
     public List<Maintenance> getAllMaintenances() { return maintenanceService.getAllMaintenances(); }
+
+    @GetMapping("/byPeriode/{dateDebut}/{dateFin}")
+    public List<Maintenance> getByPeriode(@PathVariable LocalDate dateDebut, @PathVariable LocalDate dateFin) {
+        return maintenanceService.getMaintenancesByPeriode(dateDebut, dateFin);
+    }
 }

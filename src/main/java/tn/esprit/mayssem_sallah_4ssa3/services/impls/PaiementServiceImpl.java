@@ -28,4 +28,9 @@ public class PaiementServiceImpl implements IPaiementService {
 
     @Override
     public List<Paiement> getAllPaiements() { return paiementRepository.findAll(); }
+
+    @Override
+    public List<Paiement> getPaiementsByContrat(Long idContrat) {
+        return paiementRepository.findByCont_IdContrat(idContrat);
+    }
 }

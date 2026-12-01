@@ -28,4 +28,14 @@ public class AgenceController {
 
     @GetMapping("/getAll")
     public List<agence> getAllAgences() { return agenceService.getAllAgences(); }
+
+    @GetMapping("/byVille/{ville}")
+    public List<agence> getByVille(@PathVariable String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
+    @GetMapping("/byNomEndingWith/{nom}")
+    public List<agence> getByNomEndingWith(@PathVariable String nom) {
+        return agenceService.getAgencesByNomEndingWith(nom);
+    }
 }

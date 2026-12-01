@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.mayssem_sallah_4ssa3.entité.Reservation;
 import tn.esprit.mayssem_sallah_4ssa3.services.interfaces.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -28,4 +29,14 @@ public class ReservationController {
 
     @GetMapping("/getAll")
     public List<Reservation> getAllReservations() { return reservationService.getAllReservations(); }
+
+    @GetMapping("/debutApres/{date}")
+    public List<Reservation> getDebutApres(@PathVariable LocalDate date) {
+        return reservationService.getReservationsDebutApres(date);
+    }
+
+    @GetMapping("/finAvant/{date}")
+    public List<Reservation> getFinAvant(@PathVariable LocalDate date) {
+        return reservationService.getReservationsFinAvant(date);
+    }
 }

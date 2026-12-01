@@ -28,4 +28,9 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public List<Client> getAllClients() { return clientRepository.findAll(); }
+
+    @Override
+    public Client getClientByEmail(String email) {
+        return clientRepository.findByEmail(email).get();
+    }
 }

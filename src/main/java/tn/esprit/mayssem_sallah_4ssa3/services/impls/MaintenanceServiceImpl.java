@@ -6,6 +6,7 @@ import tn.esprit.mayssem_sallah_4ssa3.entité.Maintenance;
 import tn.esprit.mayssem_sallah_4ssa3.repositories.MaintenaceRepository;
 import tn.esprit.mayssem_sallah_4ssa3.services.interfaces.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -28,4 +29,9 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
     @Override
     public List<Maintenance> getAllMaintenances() { return maintenanceRepository.findAll(); }
+
+    @Override
+    public List<Maintenance> getMaintenancesByPeriode(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
+    }
 }
